@@ -2,6 +2,9 @@
 
 These instructions describe the AuScope recommended deployment configuration/procedure for NVCL components within data custodian's networks. You may chose to follow these instructions exactly or modify them to suit your systems, however, diverging from the instructions will make it more difficult for us to assist you with any problems that arise. When using these instructions please ensure that you have informed Peter Warren that you are doing so and feel free to contact Peter Warren with any queries or bug reports.
 
+![NVCLWebServiceInfrastructure](https://github.com/user-attachments/assets/e2e94b9b-06ed-4409-8ac6-a6f07e3bfb21)
+
+
 # Minimum Requirements
 
 * a database SQL Server, SQL Azure or Oracle
