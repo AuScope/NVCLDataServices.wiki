@@ -139,11 +139,48 @@ borehole.jndi = java:comp/env/jdbc/borehole
 ...
 ...
 ```
-## Routing traffic to your GeoServer application using IIS
-Using the IIS manager create an inbound rewrite rule using regular expressions like this:
+
+### NVCL Data Services
+## Prerequisites
+ * Client drivers for your database [Oracle Instant Client basiclite](http://www.oracle.com/technetwork/topics/winsoft-085727.html) for Oracle systems, or [Microsoft SQL Server native client](https://www.microsoft.com/en-us/download/details.aspx?id=56730) for MS systems
+
+The NVCL DataServices can be installed as a standalone service or as a web application within a tomcat instance.  We recommend using the standalone package as it provides greater isolation from other services and makes management easier.  However, if you have tomcat running on your server then you can use it if its more convenient.
+
+## Install or Update the standalone NVCLDataServices package
+ * If updating from a previous version take a copy of the old NVCLDataServices folder and then uninstall or remove the old app.
+ * Download the [Windows installer](http://nvclwebservices.csiro.au/Downloads/NVCLDataServicesInstaller.exe)
+ * Run the installer
+ * If an old version exists it will ask you to uninstall it
+ * Press Yes, your config will be preserved
+ * The new installer will now continue
+ * Once it completes the configuration file should be displayed for editing.  If not edit <INSTALL_DIR>\application.properties
+ * Follow the instructions within the file (refer to your previous versions *.properties files)
+ * Start the NVCLDataServices from windows services
+
+## Routing traffic to your GeoServer and NVCLDataServices applications using IIS
+Using the IIS manager create an inbound rewrite rule using regular expressions for each app like this:
 Propery | Value
 -- | --
 Action Type | rewrite
 Append query string | true
 Pattern	| ^geoserver(.*)
 Rewrite URL | http://localhost:8080/geoserver{R:1}
+
+Propery | Value
+-- | --
+Action Type | rewrite
+Append query string | true
+Pattern	| ^NVCL(Data|Download)Services(.*)
+Rewrite URL | http://localhost:8081/NVCLDataServices{R:2}
+
+ * Create a folder under your webservers document root folder called NVCLPreparedDownloads. e.g c:\Inetpub\wwwroot\NVCLPreparedDownloads.
+ * Using IIS manager ensure the folder is not browsable by external users but files contained can be downloaded
+ * Edit the NVCLDataServices/application.properties file and ensure the download.url and download.rootpath properties are set. e.g.
+```
+# download.url is the location of file downloads after they have been prepared and should map through your server to download.rootpath
+download.url=http://<PUBLICHOSTNAME>/NVCLPreparedDownloads/
+# download.rootpath it the servers directory path to served TSG files
+download.rootpath=C:\inetpub\wwwroot\NVCLPreparedDownloads
+```
+ * Ensure proxy preserve Host is set in your IIS settings
+ * Ensure the x-forwarded-proto request header is set by upstream appliances routing traffic to your server.
