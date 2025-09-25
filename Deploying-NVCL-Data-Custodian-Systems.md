@@ -145,7 +145,9 @@ borehole.jndi = java:comp/env/jdbc/borehole
 
 ### NVCL Data Services
 ## Prerequisites
- * Client drivers for your database [Oracle Instant Client basiclite](http://www.oracle.com/technetwork/topics/winsoft-085727.html) for Oracle systems, or [Microsoft SQL Server native client](https://www.microsoft.com/en-us/download/details.aspx?id=56730) for MS systems
+ * Client drivers for your database
+   * [Oracle Instant Client basiclite](http://www.oracle.com/technetwork/topics/winsoft-085727.html) for Oracle systems
+   * [C runtime](https://aka.ms/vs/17/release/vc_redist.x86.exe) and [Microsoft SQL Server OLEDB Driver](https://go.microsoft.com/fwlink/?linkid=2318101) for MS systems
 
 The NVCL DataServices can be installed as a standalone service or as a web application within a tomcat instance.  We recommend using the standalone package as it provides greater isolation from other services and makes management easier.  However, if you have tomcat running on your server then you can use it if its more convenient.
 
