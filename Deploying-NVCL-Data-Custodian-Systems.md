@@ -69,7 +69,7 @@ HYLOGGERDATA | text | Indicates the availability of HyLogger Data for this boreh
 
 ### GeoServer Installation
 
- * Download the[ windows installer](https://nvclwebservices.csiro.au/Downloads/geoserver-2.25.2.exe)
+ * Download the[ windows installer](https://nvclwebservices.csiro.au/Downloads/geoserver-2.25.6.exe)
  * If upgrading, stop the geoserver service and take a copy of your application-schema.properties file, jetty.xml (or tomcat's server.xml and conf directory) and your geoserver data directory.
  * Run the installer
  * change the installation directory if you wish
